@@ -2,6 +2,10 @@
 
 namespace Magiccart\Testimonial\Block\Post;
 
+use Magiccart\Testimonial\Model\ResourceModel\Testimonial\CollectionFactory;
+use Magiccart\Testimonial\Model\TestimonialFactory;
+use Magento\Framework\App\ObjectManager;
+
 class Testimonial extends \Magento\Framework\View\Element\Template 
 {
 	/**
@@ -10,9 +14,14 @@ class Testimonial extends \Magento\Framework\View\Element\Template
 	protected $customerSession;
 
 	/**
-	 * @var \Magiccart\Testimonial\Model\TestimonialFactory
+	 * @var TestimonialFactory
 	 */
 	protected $testimonialFactory;
+
+	/**
+	 * @var CollectionFactory
+	 */
+	protected $testimonialCollectionFactory;
 
 	/**
 	 * @var \Magiccart\Testimonial\Model\Config\Source\Product
@@ -26,23 +35,27 @@ class Testimonial extends \Magento\Framework\View\Element\Template
 
 	/**
 	 * @param \Magento\Framework\View\Element\Template\Context $context 
-	 * @param \Magiccart\Testimonial\Model\TestimonialFactory $testimonialFactory
+	 * @param TestimonialFactory $testimonialFactory
 	 * @param \Magento\Customer\Model\Session $customerSession
 	 * @param array $data
+	 * @param CollectionFactory|null $testimonialCollectionFactory
 	 */
 	public function __construct(
 		\Magento\Framework\View\Element\Template\Context $context,
 		\Magento\Customer\Model\Session $customerSession,
-		\Magiccart\Testimonial\Model\TestimonialFactory $testimonialFactory,
+		TestimonialFactory $testimonialFactory,
 		\Magiccart\Testimonial\Model\Config\Source\Product $product,
 		\Magiccart\Testimonial\Helper\Data $helper,
 
-		array $data = []
+		array $data = [],
+		?CollectionFactory $testimonialCollectionFactory = null
 	) {
 		parent::__construct($context, $data);
 
 		$this->customerSession 	  = $customerSession;		
 		$this->testimonialFactory = $testimonialFactory;
+		$this->testimonialCollectionFactory = $testimonialCollectionFactory
+			?? ObjectManager::getInstance()->get(CollectionFactory::class);
 		$this->product 			  = $product;
 		$this->helper 			  = $helper;
 		$this->pageConfig->getTitle()->set(__('Submit Your Testimonial'));
@@ -68,7 +81,7 @@ class Testimonial extends \Magento\Framework\View\Element\Template
 	 */
 	public function getTestimonial() {
 		$store = $this->_storeManager->getStore()->getId();
-		$collection = $this->_testimonialFactory->create()->getCollection()
+		$collection = $this->testimonialCollectionFactory->create()
 			->addFieldToFilter('status', 1)
 			->addFieldToFilter('stores',array( array('finset' => 0), array('finset' => $store)));
 
