@@ -9,6 +9,9 @@
 
 namespace Magiccart\Testimonial\Block\Post;
 
+use Magiccart\Testimonial\Model\ResourceModel\Testimonial\CollectionFactory;
+use Magiccart\Testimonial\Model\TestimonialFactory;
+use Magento\Framework\App\ObjectManager;
 use Magento\Framework\UrlInterface;
 
 class TestimonialList extends \Magento\Framework\View\Element\Template
@@ -19,9 +22,14 @@ class TestimonialList extends \Magento\Framework\View\Element\Template
 	protected $customerSession;
 
     /**
-     * @var \Magiccart\Testimonial\Model\TestimonialFactory
+     * @var TestimonialFactory
      */
     protected $testimonialFactory;
+
+    /**
+     * @var CollectionFactory
+     */
+    protected $testimonialCollectionFactory;
 
     /**
      * @var \Magiccart\Testimonial\Helper\Data
@@ -31,25 +39,29 @@ class TestimonialList extends \Magento\Framework\View\Element\Template
     /**
      * @param \Magento\Framework\View\Element\Template\Context $context
      * @param \Magento\Customer\Model\Session $customerSession
-     * @param \Magiccart\Testimonial\Model\TestimonialFactory $testimonialFactory
+     * @param TestimonialFactory $testimonialFactory
      * @param \Magiccart\Testimonial\Helper\Data $helper
      * @param array $data
+     * @param CollectionFactory|null $testimonialCollectionFactory
      */
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
         \Magento\Customer\Model\Session $customerSession,
-        \Magiccart\Testimonial\Model\TestimonialFactory $testimonialFactory,
+        TestimonialFactory $testimonialFactory,
         \Magiccart\Testimonial\Helper\Data $helper,
-        array $data = []
+        array $data = [],
+        ?CollectionFactory $testimonialCollectionFactory = null
      ) 
     {
 		$this->customerSession    = $customerSession;
         $this->testimonialFactory = $testimonialFactory;
+        $this->testimonialCollectionFactory = $testimonialCollectionFactory
+            ?? ObjectManager::getInstance()->get(CollectionFactory::class);
         $this->helper             = $helper;
     
         parent::__construct($context, $data);
         //get collection of data 
-        $collection = $this->testimonialFactory->create()->getCollection();
+        $collection = $this->testimonialCollectionFactory->create();
 		$collection->addFieldToFilter('status',1);
 		$collection->getSelect()->order(array('order asc', 'testimonial_id desc'));
         $this->setCollection($collection);

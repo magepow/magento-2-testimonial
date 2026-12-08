@@ -11,6 +11,10 @@
  */
 
 namespace Magiccart\Testimonial\Block\Widget;
+
+use Magiccart\Testimonial\Model\ResourceModel\Testimonial\CollectionFactory;
+use Magiccart\Testimonial\Model\TestimonialFactory;
+use Magento\Framework\App\ObjectManager;
 // use Magento\Framework\App\Filesystem\DirectoryList;
 
 class Testimonial extends \Magento\Framework\View\Element\Template implements \Magento\Widget\Block\BlockInterface
@@ -29,9 +33,14 @@ class Testimonial extends \Magento\Framework\View\Element\Template implements \M
     protected $backendUrl;
 
     /**
-    * @var \Magiccart\Testimonial\Model\TestimonialFactory
-    */
+     * @var TestimonialFactory
+     */
     protected $testimonialFactory;
+
+    /**
+    * @var CollectionFactory
+    */
+    protected $testimonialCollectionFactory;
 
     protected $testimonials;
 
@@ -59,13 +68,14 @@ class Testimonial extends \Magento\Framework\View\Element\Template implements \M
         \Magento\Framework\Image\AdapterFactory $imageFactory,
         // \Magento\Framework\Filesystem $filesystem,
         \Magento\Backend\Model\UrlInterface $backendUrl,
-        \Magiccart\Testimonial\Model\TestimonialFactory $testimonialFactory,
+        TestimonialFactory $testimonialFactory,
         \Magiccart\Testimonial\Model\Config\Source\GridSlider $gridSlider,
         \Magiccart\Testimonial\Helper\Data $helper,
         \Magento\Catalog\Block\Product\ListProduct $abstractProduct,
         \Magento\Catalog\Model\ResourceModel\Product\CollectionFactory $productCollectionFactory,
 
-        array $data = []
+        array $data = [],
+        ?CollectionFactory $testimonialCollectionFactory = null
     ) {
 
         $this->_imageFactory      = $imageFactory;
@@ -73,6 +83,8 @@ class Testimonial extends \Magento\Framework\View\Element\Template implements \M
         // $this->_directory         = $filesystem->getDirectoryWrite(DirectoryList::MEDIA);
         $this->backendUrl         = $backendUrl;
         $this->testimonialFactory = $testimonialFactory;
+        $this->testimonialCollectionFactory = $testimonialCollectionFactory
+            ?? ObjectManager::getInstance()->get(CollectionFactory::class);
         $this->gridSlider         = $gridSlider;
         $this->helper             = $helper;
         $this->abstractProduct    = $abstractProduct;
@@ -148,7 +160,7 @@ class Testimonial extends \Magento\Framework\View\Element\Template implements \M
     {
         if(!$this->testimonials){
             $store = $this->_storeManager->getStore()->getStoreId();
-            $testimonials = $this->testimonialFactory->create()->getCollection()
+            $testimonials = $this->testimonialCollectionFactory->create()
                         ->addFieldToFilter('stores',array( array('finset' => 0), array('finset' => $store)))
                         ->addFieldToFilter('status', 1);
             $testimonials->getSelect()->order(array('order asc', 'testimonial_id desc'));

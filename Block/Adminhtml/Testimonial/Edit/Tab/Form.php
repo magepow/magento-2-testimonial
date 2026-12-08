@@ -12,6 +12,8 @@
 
 namespace Magiccart\Testimonial\Block\Adminhtml\Testimonial\Edit\Tab;
 
+use Magiccart\Testimonial\Model\Config\Source\Product;
+
 class Form extends \Magento\Backend\Block\Widget\Form\Generic implements \Magento\Backend\Block\Widget\Tab\TabInterface
 {
     /**
@@ -24,6 +26,11 @@ class Form extends \Magento\Backend\Block\Widget\Form\Generic implements \Magent
      */
 
     protected $testimonial;
+
+    /**
+     * @var Product
+     */
+    protected $product;
 
     /**
      * @var \Magento\Store\Model\System\Store
@@ -51,7 +58,7 @@ class Form extends \Magento\Backend\Block\Widget\Form\Generic implements \Magent
         \Magento\Cms\Model\Wysiwyg\Config $wysiwygConfig,
         \Magento\Review\Helper\Data $reviewData,
         \Magiccart\Testimonial\Model\Testimonial $testimonial,
-        \Magiccart\Testimonial\Model\Config\Source\Product $product,
+        Product $product,
         array $data = []
     ) {
         $this->_objectFactory = $objectFactory;
