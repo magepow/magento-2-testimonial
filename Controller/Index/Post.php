@@ -16,6 +16,7 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\App\Action\Context;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Controller\ResultFactory;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 
 class Post extends \Magento\Framework\App\Action\Action
 {
@@ -41,19 +42,17 @@ class Post extends \Magento\Framework\App\Action\Action
     protected $_fileUploaderFactory;
 
     /**
-     * @param Context $context
-     * @param \Magento\Framework\Stdlib\DateTime\TimezoneInterface $timezone
-     * @param DataPersistorInterface $dataPersistor
-     * @param LoggerInterface $logger
-  
+     * @var TimezoneInterface
      */
-    
+    protected $timezone;
+
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
-        \Magento\Framework\Stdlib\DateTime\TimezoneInterface $timezone,
+        TimezoneInterface $timezone,
         \Magento\MediaStorage\Model\File\UploaderFactory $fileUploaderFactory,
         \Magiccart\Testimonial\Helper\Data $moduleHelper
     ) {
+        $this->timezone = $timezone;
         $this->_fileUploaderFactory = $fileUploaderFactory;
         $this->_moduleHelper = $moduleHelper;
         parent::__construct($context);
@@ -65,7 +64,8 @@ class Post extends \Magento\Framework\App\Action\Action
         $this->_view->renderLayout();
         if ($data = $this->getRequest()->getPostValue()) {
             
-            if (isset($_FILES['image']) && isset($_FILES['image']['name']) && strlen($_FILES['image']['name'])) {
+            $image = $this->getRequest()->getFiles('image');
+            if (isset($image['name']) && strlen($image['name'])) {
                 /*
                  * Save image upload
                  */
@@ -124,6 +124,7 @@ class Post extends \Magento\Framework\App\Action\Action
             }
             // $this->_redirect('*/*');
         }
+        return $this->getResponse();
     }
 
     /**

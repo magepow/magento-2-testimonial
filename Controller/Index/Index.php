@@ -18,6 +18,7 @@ class Index extends \Magiccart\Testimonial\Controller\Index
     {
         $this->_view->loadLayout();
         $this->_view->renderLayout();
+        return $this->getResponse();
     }
 
 }
