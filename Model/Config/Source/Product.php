@@ -24,8 +24,7 @@ class Product
 
     public function __construct(     
         \Magento\Catalog\Model\ResourceModel\Product\CollectionFactory $productCollection,
-        \Magento\Catalog\Model\Product\Visibility $catalogProductVisibility,
-        array $data = []
+        \Magento\Catalog\Model\Product\Visibility $catalogProductVisibility
     )
     {    
         $this->productCollection= $productCollection;
