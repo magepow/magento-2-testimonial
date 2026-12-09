@@ -19,6 +19,17 @@ use Magento\Framework\Controller\ResultFactory;
 
 class Post extends \Magento\Framework\App\Action\Action
 {
+    const ALLOWED_FIELDS = [
+        'name',
+        'email',
+        'website',
+        'company',
+        'job',
+        'product',
+        'text',
+        'rating_summary',
+    ];
+
     /**
      * @var DataPersistorInterface
      */
@@ -64,7 +75,7 @@ class Post extends \Magento\Framework\App\Action\Action
         $this->_view->loadLayout();
         $this->_view->renderLayout();
         if ($data = $this->getRequest()->getPostValue()) {
-            
+            $data = array_intersect_key($data, array_flip(self::ALLOWED_FIELDS));
             if (isset($_FILES['image']) && isset($_FILES['image']['name']) && strlen($_FILES['image']['name'])) {
                 /*
                  * Save image upload

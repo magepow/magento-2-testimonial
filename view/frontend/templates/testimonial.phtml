@@ -17,7 +17,7 @@ if(isset($options['center-mode']) && $options['center-mode']) $centerMode = true
 			<div class="item">
 				<div class="customer">
 					<a href="<?php echo $this->getUrl('testimonial'); ?>">
-						<img class="avatar img-responsive" src="<?php echo $this->escapeUrl($this->getImage($testimonial))?>" alt="<?php echo __($this->escapeHtml($testimonial->getName())) ?>" title="<?php echo __($this->escapeHtml($testimonial->getName())) ?>" />
+						<img class="avatar img-responsive" src="<?php echo $this->escapeUrl($this->getImage($testimonial))?>" alt="<?php echo $this->escapeHtmlAttr($testimonial->getName()) ?>" title="<?php echo $this->escapeHtmlAttr($testimonial->getName()) ?>" />
 					</a>
 				</div>
 				<div class="testimonial_text">
@@ -25,14 +25,14 @@ if(isset($options['center-mode']) && $options['center-mode']) $centerMode = true
 					<p class="name title-name"><?php echo $this->escapeHtml($testimonial->getName()); ?></p>
 					<div class="content"><?php echo $this->escapeHtml($testimonial->getText()); ?></div>
 					<div class="info">
-						<a href="<?php echo $this->getUrl('testimonial'); ?>" class="name"><?php echo $testimonial->getName(); ?></a>
-						<span class="job"><?php echo $testimonial->getJob(); ?></span>
+						<a href="<?php echo $this->getUrl('testimonial'); ?>" class="name"><?php echo $this->escapeHtml($testimonial->getName()); ?></a>
+						<span class="job"><?php echo $this->escapeHtml($testimonial->getJob()); ?></span>
 					</div>
 					<div class="testimonial-rating">
 						<div class="rating-result">
 							<div class="field-summary_rating">
 								<span class="rating-box" style="display:block;">
-									<span style="display:block; width:<?php echo $testimonial->getData('rating_summary')*20; ?>%;" class="rating"></span>
+									<span style="display:block; width:<?php echo (int) $testimonial->getData('rating_summary') * 20; ?>%;" class="rating"></span>
 								</span>
 							</div>
 						</div>

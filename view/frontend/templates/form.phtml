@@ -16,7 +16,7 @@ if(!$this->helper->getConfigModule('allowGuest') && !$customer) {
                 </label>
                 <div class="input-box">
                     <input name="name" id="name" class="input-text required-entry" type="text"
-                        value="<?php echo $customer ? $customer->getName() : '';?>" />
+                        value="<?php echo $customer ? $block->escapeHtmlAttr($customer->getName()) : '';?>" />
                 </div>
             </div>
             <div class="field field-email required">
@@ -25,7 +25,7 @@ if(!$this->helper->getConfigModule('allowGuest') && !$customer) {
                 </label>
                 <div class="input-box">
                     <input name="email" id="email" class="input-text required-entry validate-email" type="text"
-                        value="<?php echo $customer ? $customer->getEmail() : '';?>" />
+                        value="<?php echo $customer ? $block->escapeHtmlAttr($customer->getEmail()) : '';?>" />
                 </div>
             </div>
             <div class="field field-website required">
@@ -71,7 +71,7 @@ if(!$this->helper->getConfigModule('allowGuest') && !$customer) {
                         <option value=""><?php echo __('Select Product') ?></option>
                         <?php 
                             foreach ($options as $option){
-                                echo '<option value="' . $option->getId() . '">' . $option->getName() . '</option>';
+                                echo '<option value="' . (int) $option->getId() . '">' . $block->escapeHtml($option->getName()) . '</option>';
                             }
                         ?>
                     </select>
