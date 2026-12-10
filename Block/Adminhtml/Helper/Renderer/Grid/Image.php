@@ -61,6 +61,6 @@ class Image extends \Magento\Backend\Block\Widget\Grid\Column\Renderer\AbstractR
                 \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
             ) . $testimonial->getImage();
 
-        return '<image style="max-width:50px;" src ="'.$srcImage.'" alt="'.$testimonial->getImage().'" >';
+        return '<image style="max-width:50px;" src ="' . $this->escapeUrl($srcImage) . '" alt="' . $this->escapeHtmlAttr($testimonial->getImage()) . '" >';
     }
 }

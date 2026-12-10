@@ -26,28 +26,28 @@ if($this->getConfig('customers_submit')){
 	<div class="magiccart-testimonials magiccart-testimonials-grid">
 		<?php foreach ($testimonials as $testimonial): ?> 
 			<div class="magiccart-testimonials-grid-left">
-				<img src="<?php echo $mediaUrl . $testimonial->getData('image');?>" alt="<?php echo __($testimonial->getData('name')); ?>" width="100" height="100" />
+				<img src="<?php echo $block->escapeUrl($mediaUrl . $testimonial->getData('image')) ?>" alt="<?php echo $block->escapeHtmlAttr($testimonial->getData('name')) ?>" width="100" height="100" />
 			</div>
 			<div class="magiccart-testimonials-grid-right">
 				<div class="magiccart-testimonial-author">
-					<span><?php echo __($testimonial->getData('name'));?></span>
+					<span><?php echo $block->escapeHtml($testimonial->getData('name')) ?></span>
 				</div>
 				<div class="magiccart-testimonial-rating">
 					<div class="rating-result">
 						<div class="field-summary_rating">
 							<span class="rating-box" style="display:block;">
-								<span style="display:block; width:<?php echo $testimonial->getData('rating_summary')*20; ?>%;" class="rating"></span>
+								<span style="display:block; width:<?php echo (int) $testimonial->getData('rating_summary') * 20; ?>%;" class="rating"></span>
 							</span>
 						</div>
 					</div>
 				</div>
 				<div class="magiccart-testimonial-content">
-					<?php echo __($testimonial->getData('text')); ?>
+					<?php echo $block->escapeHtml($testimonial->getData('text')) ?>
 				</div>
 				<div class="magiccart-testimonial-jobandcompany">
-					<span><?php echo __($testimonial->getData('job'))?></span>
+					<span><?php echo $block->escapeHtml($testimonial->getData('job')) ?></span>
 					<span>/</span>
-					<span><?php echo __($testimonial->getData('company'))?></span>
+					<span><?php echo $block->escapeHtml($testimonial->getData('company')) ?></span>
 				</div>
 			</div>
 		<?php endforeach; ?>
